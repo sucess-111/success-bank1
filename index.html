@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Success Bank</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  background: rgba(255,255,255,0.10);
+  backdrop-filter: blur(18px);
+  padding: 25px;
+  width: 360px;
+  text-align: center;
+  border-radius: 18px;
+  color: white;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 10px;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg,#00c6ff,#0072ff);
+  color: white;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.card {
+  background: rgba(255,255,255,0.12);
+  padding: 15px;
+  margin-top: 10px;
+  border-radius: 12px;
+}
+
+.navbar {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  background: rgba(0,0,0,0.7);
+  padding: 10px 0;
+  color: white;
+}
+
+.nav-item {
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.page { display: none; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+th, td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+thead {
+  background: rgba(255,255,255,0.15);
+}
+
+.credit {
+  color: #00e676;
+  font-weight: bold;
+}
+
+.debit {
+  color: #ff5252;
+  font-weight: bold;
+}
+.welcome-card {
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  padding: 18px;
+  border-radius: 15px;
+  margin-bottom: 15px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  color: white;
+}
+
+.welcome-card h2 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: 0.5px;
+}
+
+.welcome-card p {
+  margin: 5px 0 0;
+  font-size: 12px;
+  opacity: 0.9;
+}
+.logout-btn {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  background: linear-gradient(90deg, rgba(182, 79, 61, 0.2), #b12142);
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  transform: scale(1.03);
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage" class="container page" style="display:block">
+  <h2>🏦 Success Bank</h2>
+
+  <input id="username" placeholder="Username">
+  <input id="password" type="password" placeholder="Password">
+
+  <button onclick="login()">Login</button>
+  <p id="error" style="color:red"></p>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboardPage" class="container page">
+
+  <div class="welcome-card">
+  <h2 id="welcomeMsg">Welcome</h2>
+  <p>Manage your account securely</p>
+  <button onclick="logout()" class="logout-btn">
+  Logout
+</button>
+</div>
+
+  <div class="card">
+    <h3>Balance</h3>
+    <p>$5,000,000.00</p>
+  </div>
+
+  <div class="card">
+    <h3>Account Number</h3>
+    <p id="accountNumber">******</p>
+    <div class="card">
+  <h3>Transaction History</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Description</th>
+        <th>Type</th>
+        <th>Amount</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr><td>Jan 3</td><td>Opening Balance</td><td class="credit">Credit</td><td class="credit">$5,000,000</td></tr>
+      <tr><td>Jan 15</td><td>Electricity Bill</td><td class="debit">Debit</td><td class="debit">$120</td></tr>
+      <tr><td>Jan 28</td><td>Salary Deposit</td><td class="credit">Credit</td><td class="credit">$3,500</td></tr>
+
+      <tr><td>Feb 5</td><td>Amazon Purchase</td><td class="debit">Debit</td><td class="debit">$240</td></tr>
+      <tr><td>Feb 18</td><td>Gym Membership</td><td class="debit">Debit</td><td class="debit">$60</td></tr>
+
+      <tr><td>Mar 2</td><td>Salary Deposit</td><td class="credit">Credit</td><td class="credit">$3,500</td></tr>
+      <tr><td>Mar 22</td><td>Online Shopping</td><td class="debit">Debit</td><td class="debit">$310</td></tr>
+
+      <tr><td>Apr 10</td><td>Electricity Bill</td><td class="debit">Debit</td><td class="debit">$130</td></tr>
+      <tr><td>Apr 28</td><td>Salary Deposit</td><td class="credit">Credit</td><td class="credit">$3,500</td></tr>
+
+      <tr><td>May 10</td><td>Netflix</td><td class="debit">Debit</td><td class="debit">$25</td></tr>
+    </tbody>
+  </table>
+</div>
+  </div>
+
+  <div class="navbar">
+    <div class="nav-item" onclick="show('dashboard')">🏠 Home</div>
+    <div class="nav-item" onclick="show('cards')">💳 Cards</div>
+    <div class="nav-item" onclick="show('timer')">⏱ Timer</div>
+    <div class="nav-item" onclick="show('profile')">👤 Profile</div>
+  </div>
+
+</div>
+
+<!-- CARDS -->
+<div id="cardsPage" class="container page">
+  <button onclick="show('dashboard')">← Back</button>
+  <h2>Cards</h2>
+
+  <div class="card">
+    <h3>No Available Cards</h3>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div id="profilePage" class="container page">
+  <button onclick="show('dashboard')">← Back</button>
+  <h2>Profile</h2>
+
+  <div class="card">
+    <p>Name: Hannah Scott</p>
+    <p>Status: Active</p>
+  </div>
+</div>
+
+<!-- TIMER -->
+<div id="timerPage" class="container page">
+  <button onclick="show('dashboard')">← Back</button>
+  <h2>Timer</h2>
+
+  <div class="card">
+    <p>Coming Soon...</p>
+  </div>
+</div>
+
+<script>
+
+function show(page){
+
+  let pages = [
+    "loginPage",
+    "dashboardPage",
+    "cardsPage",
+    "profilePage",
+    "timerPage"
+  ];
+
+  pages.forEach(p => {
+    document.getElementById(p).style.display = "none";
+  });
+
+  document.getElementById(page + "Page").style.display = "block";
+}
+
+function login(){
+
+  let u = document.getElementById("username").value.trim();
+  let p = document.getElementById("password").value.trim();
+
+  if(u.toLowerCase() === "hannah" && p === "8540!"){
+
+    show("dashboard");
+
+document.getElementById("welcomeMsg").innerText =
+  "Welcome Hannah Scott 👋";
+
+    document.getElementById("accountNumber").innerText =
+      "*******45773853";
+
+  } else {
+    document.getElementById("error").innerText =
+      "Invalid login";
+  }
+}
+function logout(){
+
+  // Go back to login page
+  show("login");
+
+  // Clear inputs
+  document.getElementById("username").value = "";
+  document.getElementById("password").value = "";
+
+  // Clear messages
+  document.getElementById("error").innerText = "";
+
+  // Reset welcome text
+  document.getElementById("welcomeMsg").innerText = "";
+}
+</script>
+
+</body>
+</html>
